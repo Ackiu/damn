@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+{% block content %}
+<header class="bg-dark py-5">
+  <div class="container px-4 px-lg-5 my-5 text-center text-white">
+    <h1 class="display-4 fw-bolder">Shop in style</h1>
+    <p class="lead fw-normal text-white-50 mb-0">Онлайн худалдааны вебсайт</p>
+  </div>
+</header>
+<section class="py-5">
+  <div class="container px-4 px-lg-5 mt-5">
+    <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+      {% for product in products %}
+      <div class="col mb-5">
+        <div class="card h-100">
+          {% if product.is_sale %}
+          <div class="badge bg-dark text-white position-absolute" style="top:.5rem;right:.5rem">Хямдрал</div>
+          {% endif %}
+          {% if product.image %}
+          <img class="card-img-top" src="{{ product.image.url }}" alt="{{ product.name }}" />
+          {% else %}
+          <img class="card-img-top" src="https://dummyimage.com/450x300/dee2e6/6c757d.jpg" alt="..." />
+          {% endif %}
+          <div class="card-body p-4 text-center">
+            <h5 class="fw-bolder"><a class="text-dark text-decoration-none stretched-link" href="{% url 'product' product.pk %}">{{ product.name }}</a></h5>
+            {% if product.is_sale %}
+            <span class="text-muted text-decoration-line-through">{{ product.price|floatformat:0 }}₮</span>
+            {{ product.sale_price|floatformat:0 }}₮
+            {% else %}
+            {{ product.price|floatformat:0 }}₮
+            {% endif %}
+          </div>
+          <div class="card-footer p-4 pt-0 border-top-0 bg-transparent text-center">
+            <form method="post" action="{% url 'cart_add' product.pk %}" class="position-relative" style="z-index:2">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{% url 'home' %}">
+              <button class="btn btn-outline-dark mt-auto" type="submit">Сагсанд нэмэх</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

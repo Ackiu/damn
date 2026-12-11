@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container my-5" style="max-width:480px">
+  <h1 class="fw-bolder mb-4">Бүртгүүлэх</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for f in form %}
+    <div class="mb-3">
+      <label class="form-label" for="{{ f.id_for_label }}">{{ f.label }}</label>
+      {{ f }}
+      {% for e in f.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      {% if f.help_text %}<div class="form-text">{{ f.help_text|safe }}</div>{% endif %}
+    </div>
+    {% endfor %}
+    <button class="btn btn-dark w-100" type="submit">Бүртгүүлэх</button>
+  </form>
+  <p class="mt-3">Бүртгэлтэй юу? <a href="{% url 'login' %}">Нэвтрэх</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container my-5" style="max-width:520px">
+  <h1 class="fw-bolder mb-4">Миний бүртгэл</h1>
+  <table class="table">
+    <tr><th>Хэрэглэгчийн нэр</th><td>{{ user.username }}</td></tr>
+    <tr><th>Нэр</th><td>{{ user.first_name|default:"—" }}</td></tr>
+    <tr><th>Имэйл</th><td>{{ user.email }}</td></tr>
+    <tr><th>Бүртгүүлсэн</th><td>{{ user.date_joined|date:"Y-m-d" }}</td></tr>
+  </table>
+  <a href="{% url 'cart' %}" class="btn btn-outline-dark">Миний сагс</a>
+</div>
+{% endblock %}
